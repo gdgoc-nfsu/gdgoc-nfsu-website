@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ctf-writeups/admin/
+
+Sitemap: http://YOUR-VM-IP/ctf-writeups/sitemap-index.xml

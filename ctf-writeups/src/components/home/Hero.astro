@@ -1,0 +1,27 @@
+---
+import { u } from "@/lib/url";
+import Icon from "@/components/ui/Icon.astro";
+import { homeConfig } from "@/config/home";
+import { postUrl, type Post } from "@/lib/posts";
+
+interface Props { lead?: Post; }
+const { lead } = Astro.props;
+const { hero } = homeConfig;
+const parts = hero.title.split(/(\*[^*]+\*)/).filter(Boolean);
+---
+
+<section class="border-b border-line" id="top">
+  <div class="shell flex flex-col items-center py-16 text-center sm:py-24">
+    <img src={u("/brand/gdg-mark.svg")} alt="Google Developer Groups" class="w-20 sm:w-24" />
+    <h1 class="rise mt-8 max-w-4xl text-[clamp(2.5rem,1.6rem+4vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance text-ink">
+      {parts.map((part) => part.startsWith("*") ? <em class="text-brand-gradient not-italic">{part.slice(1, -1)}</em> : part)}
+    </h1>
+    <p class="rise mt-6 max-w-2xl text-lead text-body" style="--rise-order: 1">{hero.lead}</p>
+    <div class="rise mt-9 flex flex-wrap items-center justify-center gap-3" style="--rise-order: 2">
+      <a href={lead ? postUrl(lead) : u("/blog/")} class="btn btn-primary group">
+        {hero.primary.label}<Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </a>
+      <a href={hero.secondary.href} class="btn btn-quiet">{hero.secondary.label}</a>
+    </div>
+  </div>
+</section>

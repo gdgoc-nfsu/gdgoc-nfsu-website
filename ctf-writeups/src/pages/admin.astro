@@ -1,0 +1,18 @@
+---
+// Decap CMS editor shell. Served at <base>/admin/ (config lives in public/admin/config.yml).
+// This is a page (not public/admin/index.html) so Astro's dev server serves it too.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link href="config.yml" type="text/yaml" rel="cms-config-url" />
+    <title>GDG CTF Write-ups · Content Manager</title>
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/decap-cms@3.1.2/dist/decap-cms.js"></script>
+  </body>
+</html>

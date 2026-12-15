@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* GDG on Campus brand tokens, dark theme (Google core colors on near-black) */
+@theme {
+  --color-google-blue: #4285f4;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc04;
+  --color-google-green: #34a853;
+
+  /* Translucent brand tints for dark surfaces */
+  --color-blue-tint: rgb(66 133 244 / 0.14);
+  --color-red-tint: rgb(234 67 53 / 0.14);
+  --color-yellow-tint: rgb(251 188 4 / 0.14);
+  --color-green-tint: rgb(52 168 83 / 0.14);
+
+  /* Theme-aware tokens: values come from the dark/light blocks below */
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-card: var(--t-card);
+  --color-ink: var(--t-ink);
+  --color-ink-soft: var(--t-ink-soft);
+  --color-line: var(--t-line);
+  --color-overlay: var(--t-overlay);
+
+  --font-sans: var(--font-google-sans), "Google Sans", "Product Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-slow: float 20s ease-in-out infinite reverse;
+  --animate-shine: shine 6s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Dark is the default theme; light is set with <html data-mode="light"> */
+:root {
+  --t-bg: #07080c;
+  --t-surface: #0d0f15;
+  --t-card: #12151d;
+  --t-ink: #f1f3f4;
+  --t-ink-soft: #9aa0a6;
+  --t-line: rgb(255 255 255 / 0.09);
+  --t-overlay: #ffffff;
+  --t-grid-dot: rgb(255 255 255 / 0.07);
+  --t-card-shadow: none;
+  --t-blob-opacity: 0.5;
+  --t-pattern: rgb(255 255 255 / 0.05);
+  --t-pattern-line: rgb(255 255 255 / 0.025);
+  --t-glow-opacity: 0.9;
+  --t-spot-1: rgb(66 133 244 / 0.16);
+  --t-spot-2: rgb(255 255 255 / 0.05);
+  color-scheme: dark;
+}
+
+:root[data-mode="light"] {
+  --t-bg: #eceef1;          /* soft cool off-white, easier on the eyes */
+  --t-surface: #e4e7eb;
+  --t-card: #f5f6f8;
+  --t-ink: #1f2328;
+  --t-ink-soft: #545b64;
+  --t-line: rgb(31 35 40 / 0.12);
+  --t-overlay: #202124;
+  --t-grid-dot: rgb(32 33 36 / 0.09);
+  --t-card-shadow: 0 1px 2px rgb(31 35 40 / 0.06), 0 10px 28px -12px rgb(31 35 40 / 0.18);
+  --t-blob-opacity: 0.35;
+  --t-pattern: rgb(32 33 36 / 0.07);
+  --t-pattern-line: rgb(32 33 36 / 0.035);
+  --t-glow-opacity: 0.75;
+  --t-spot-1: rgb(66 133 244 / 0.1);
+  --t-spot-2: rgb(66 133 244 / 0.06);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Smooth color change when switching themes */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+body {
+  @apply text-ink font-sans antialiased;
+}
+
+::selection { background: rgb(66 133 244 / 0.4); }
+
+/* Faint dotted grid used behind sections */
+.bg-grid {
+  background-image: radial-gradient(var(--t-grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Brand gradient text with a slow shimmer */
+.text-brand-gradient {
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853, #4285f4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* Card that lights up with a brand-colored border on hover */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--t-card-shadow);
+  /* very faint tint from the top-left corner only */
+  background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--glow, #4285f4) 7%, transparent), transparent 55%);
+}
+/* Thin gradient border (ring only, the card body stays neutral) */
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glow, #4285f4), transparent 40%, transparent 65%, var(--glow, #4285f4));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.glow-card:hover::before { opacity: 0.9; }
+
+
+
+/* FAQ accordion marker */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Motion ---------- */
+
+
+/* Scroll reveal: hidden only when JS is running, so content never disappears without it */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal="zoom"] { transform: scale(0.92); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Pointer spotlight that follows the cursor across cards */
+[data-spotlight] { position: relative; }
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 12%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-spotlight]:hover::after { opacity: 1; }
+
+/* 3D tilt (driven by --rx/--ry/--shx/--shy from the effects script).
+   On hover the card lifts, scales up slightly and casts a coloured shadow that moves opposite the tilt;
+   on leave it springs back. */
+[data-tilt] {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1));
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.25), box-shadow 0.6s ease;
+  will-change: transform;
+}
+[data-tilt].is-tilting {
+  --ts: 1.035;
+  transition: transform 0.12s ease-out, box-shadow 0.3s ease;
+  box-shadow:
+    var(--shx, 0px) var(--shy, 16px) 40px -12px color-mix(in srgb, var(--glow, #4285f4) 45%, transparent),
+    0 24px 48px -24px rgb(0 0 0 / 0.5);
+  z-index: 2;
+}
+/* Glare: a bright sheen that tracks the cursor across tilting cards */
+[data-tilt][data-spotlight]::after {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.14), transparent 55%),
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow, #4285f4) 12%, transparent), transparent 60%);
+}
+
+/* Scroll progress bar + navbar + hero parallax, using CSS scroll-driven animations where supported */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
+  .hero-parallax { animation: parallax linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  .hero-fade { animation: hero-fade linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+}
+
+@keyframes grow-x { to { transform: scaleX(1); } }
+@keyframes parallax { to { transform: translateY(30vh) scale(1.15); } }
+@keyframes hero-fade { to { opacity: 0.15; transform: translateY(-60px) scale(0.97); } }
+
+/* Navbar gets a shadow once the page scrolls */
+.js header.is-scrolled { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35); }
+
+/* Hero word-by-word entrance */
+.hero-word { display: inline-block; }
+.hero-in,
+.hero-word {
+  animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.5em) rotate(4deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Gentle bob for the hero logo */
+.bob { animation: bob 6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+
+/* Theme toggle icon swap */
+.theme-toggle .icon-sun { display: none; }
+:root[data-mode="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-mode="light"] .theme-toggle .icon-moon { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  [data-tilt] { transform: none; }
+  .scroll-progress { display: none; }
+}
+
+/* ---------- Site-wide background ---------- */
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Very light pattern: small dots plus a faint large grid, fading toward the edges */
+.page-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(var(--t-pattern) 1px, transparent 1.2px),
+    linear-gradient(var(--t-pattern-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--t-pattern-line) 1px, transparent 1px);
+  background-size: 22px 22px, 110px 110px, 110px 110px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 40%, black 40%, transparent 100%);
+}
+
+/* Soft spotlight: a subtle radial glow that tracks the pointer directly (position set by the effects script) */
+@property --sx { syntax: "<length>"; inherits: true; initial-value: -1000px; }
+@property --sy { syntax: "<length>"; inherits: true; initial-value: -1000px; }
+.page-bg-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(520px circle at var(--sx) var(--sy), var(--t-spot-1), transparent 70%),
+    radial-gradient(180px circle at var(--sx) var(--sy), var(--t-spot-2), transparent 70%);
+}
+:root.spot-on .page-bg-spotlight { opacity: 1; }
+
+/* Soft halo behind the hero logo (no box) */
+.logo-halo {
+  background:
+    radial-gradient(circle at 35% 40%, rgb(234 67 53 / 0.35), transparent 55%),
+    radial-gradient(circle at 30% 65%, rgb(66 133 244 / 0.4), transparent 55%),
+    radial-gradient(circle at 68% 38%, rgb(52 168 83 / 0.35), transparent 55%),
+    radial-gradient(circle at 70% 66%, rgb(251 188 4 / 0.35), transparent 55%);
+  filter: blur(36px);
+  opacity: calc(var(--t-blob-opacity) * 1.8);
+  animation: halo-pulse 6s ease-in-out infinite;
+}
+@keyframes halo-pulse { 50% { scale: 1.12; } }
+
+/* Light mode: deeper Google brand tones for text/icons so they read well on the off-white
+   (backgrounds, borders and glows keep the standard brand colours) */
+:root[data-mode="light"] .text-google-blue { color: #1a73e8; }
+:root[data-mode="light"] .text-google-red { color: #c5221f; }
+:root[data-mode="light"] .text-google-yellow { color: #b06000; }
+:root[data-mode="light"] .text-google-green { color: #188038; }
+:root[data-mode="light"] ::selection { background: rgb(26 115 232 / 0.25); }
+
+/* Theme-specific logo files */
+/* Both theme logos are always rendered, stacked, and cross-fade in step with the 0.4s theme switch. */
+.logo-for-dark, .logo-for-light,
+html.theme-transition .logo-for-dark, html.theme-transition .logo-for-light { transition: opacity 0.4s ease !important; }
+.logo-for-light { position: absolute; left: 0; top: 0; opacity: 0; }
+:root[data-mode="light"] .logo-for-light { opacity: 1; }
+:root[data-mode="light"] .logo-for-dark { opacity: 0; }

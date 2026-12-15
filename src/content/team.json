@@ -1,0 +1,196 @@
+{
+  "title": "Meet the team",
+  "subtitle": "The people who make it happen",
+  "groups": [
+    {
+      "name": "Faculty Coordinator",
+      "members": [
+        {
+          "id": "parag-shukla",
+          "name": "Dr. Parag Shukla",
+          "role": "Faculty Coordinator",
+          "photo": "/team/parag-shukla.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Student Organizers",
+      "members": [
+        {
+          "id": "anima-singh",
+          "name": "Anima Singh",
+          "role": "Student Organizer",
+          "photo": "/team/anima-singh.jpg"
+        },
+        {
+          "id": "rudra-ponkshe",
+          "name": "Rudra Ponkshe",
+          "role": "Student Organizer",
+          "photo": "/team/rudra-ponkshe.jpg"
+        },
+        {
+          "id": "kunj-buddhdev",
+          "name": "Kunj Buddhdev",
+          "role": "Student Organizer",
+          "photo": "/team/kunj-buddhdev.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Social Media",
+      "category": "Core Team",
+      "members": [
+        {
+          "id": "srijita-mondal",
+          "name": "Srijita Mondal",
+          "role": "Team Lead",
+          "photo": "/team/srijita-mondal.jpg"
+        },
+        {
+          "id": "rimahi-joshi",
+          "name": "Rimahi Joshi",
+          "role": "Team Member",
+          "photo": "/team/rimahi-joshi.jpg"
+        },
+        {
+          "id": "deekshant-dhiman",
+          "name": "Deekshant Dhiman",
+          "role": "Team Member",
+          "photo": "/team/deekshant-dhiman.jpg"
+        },
+        {
+          "id": "ananya",
+          "name": "Ananya",
+          "role": "Team Member",
+          "photo": "/team/ananya.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "category": "Core Team",
+      "members": [
+        {
+          "id": "sarthak-singh",
+          "name": "Sarthak Singh",
+          "role": "Team Lead",
+          "photo": "/team/sarthak-singh.jpg"
+        },
+        {
+          "id": "dular-bewal",
+          "name": "Dular Bewal",
+          "role": "Team Member",
+          "photo": "/team/dular-bewal.jpg"
+        },
+        {
+          "id": "atharva-singh",
+          "name": "Atharva Singh",
+          "role": "Team Member",
+          "photo": "/team/atharva-singh.jpg"
+        },
+        {
+          "id": "srijan-kashyap",
+          "name": "Srijan Kashyap",
+          "role": "Team Member",
+          "photo": "/team/srijan-kashyap.jpg"
+        },
+        {
+          "id": "aditya-tripathi",
+          "name": "Aditya Tripathi",
+          "role": "Team Member",
+          "photo": "/team/aditya-tripathi.jpg"
+        },
+        {
+          "id": "maharshi-patel",
+          "name": "Maharshi Patel",
+          "role": "Team Member",
+          "photo": "/team/maharshi-patel.jpg"
+        },
+        {
+          "id": "ruthvik-kattamanchi",
+          "name": "Ruthvik Kattamanchi",
+          "role": "Team Member",
+          "photo": "/team/ruthvik-kattamanchi.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Technical",
+      "category": "Core Team",
+      "members": [
+        {
+          "id": "suryansh-raj-singh",
+          "name": "Suryansh Raj Singh",
+          "role": "Team Lead",
+          "photo": "/team/suryansh-raj-singh.jpg"
+        },
+        {
+          "id": "atin-srivastava",
+          "name": "Atin Srivastava",
+          "role": "Team Member",
+          "photo": "/team/atin-srivastava.jpg"
+        },
+        {
+          "id": "mitul-chowdhary",
+          "name": "Mitul Chowdhary",
+          "role": "Team Member",
+          "photo": "/team/mitul-chowdhary.jpg"
+        },
+        {
+          "id": "arbaaz-dhillon",
+          "name": "Arbaaz Dhillon",
+          "role": "Team Member",
+          "photo": "/team/arbaaz-dhillon.jpg"
+        },
+        {
+          "id": "janya-parikh",
+          "name": "Janya Parikh",
+          "role": "Team Member",
+          "photo": "/team/janya-parikh.jpg"
+        },
+        {
+          "id": "rehant-chaudhary",
+          "name": "Rehant Chaudhary",
+          "role": "Team Member",
+          "photo": "/team/rehant-chaudhary.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Operations",
+      "category": "Core Team",
+      "members": [
+        {
+          "id": "tanmay-patil",
+          "name": "Tanmay Patil",
+          "role": "Team Lead",
+          "photo": "/team/tanmay-patil.jpg"
+        },
+        {
+          "id": "abhinav-singh",
+          "name": "Abhinav Singh",
+          "role": "Team Member",
+          "photo": "/team/abhinav-singh.jpg"
+        },
+        {
+          "id": "harsh-hindocha",
+          "name": "Harsh Hindocha",
+          "role": "Team Member",
+          "photo": "/team/harsh-hindocha.jpg"
+        },
+        {
+          "id": "shweta-nayak",
+          "name": "Shweta Nayak",
+          "role": "Team Member",
+          "photo": "/team/shweta-nayak.jpg"
+        },
+        {
+          "id": "keval-panchal",
+          "name": "Keval Panchal",
+          "role": "Team Member",
+          "photo": "/team/keval-panchal.jpg"
+        }
+      ]
+    }
+  ]
+}

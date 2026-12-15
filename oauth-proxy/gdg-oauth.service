@@ -1,0 +1,14 @@
+# /etc/systemd/system/gdg-oauth.service
+[Unit]
+Description=GDG Decap GitHub login helper
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/gdg/GDG-Landing_page/oauth-proxy
+EnvironmentFile=/opt/gdg/GDG-Landing_page/oauth-proxy/.env
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

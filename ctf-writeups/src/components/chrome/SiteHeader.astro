@@ -1,0 +1,94 @@
+---
+import { u } from "@/lib/url";
+import ThemeToggle from "@/components/chrome/ThemeToggle.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { navigation, siteConfig } from "@/config/site";
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href !== "/" && (path === href || path.startsWith(href));
+---
+
+<header class="site-header" data-site-header>
+  <div class="shell flex h-(--header-h) items-center gap-4">
+    <a href={u("/")} class="gdg-lockup mr-auto" aria-label="Google Developer Group · CTF Write-ups home">
+      <img src={u("/brand/gdg-logo-dark-theme.svg")} alt="Google Developer Group, National Forensic Science University" class="gdg-logo hidden dark:block" />
+      <img src={u("/brand/gdg-logo-light-theme.svg")} alt="" aria-hidden="true" class="gdg-logo dark:hidden" />
+      <span class="gdg-lockup-subtitle hidden xl:inline">CTF WRITE-UPS</span>
+    </a>
+
+    <nav class="hidden md:block" aria-label="Primary">
+      <ul class="flex items-center gap-1">
+        {navigation.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link" aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1 md:ml-3">
+      <ThemeToggle />
+      <a href={siteConfig.chapterUrl} class="btn btn-primary btn-sm ml-2 hidden sm:inline-flex" rel="noopener noreferrer">Join the chapter</a>
+      <button type="button" class="icon-btn md:hidden" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <Icon name="menu" class="menu-icon-open size-5" />
+        <Icon name="x" class="menu-icon-close hidden size-5" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu md:hidden" hidden data-menu>
+    <nav class="shell pb-8 pt-2" aria-label="Mobile">
+      <ul class="divide-y divide-line border-y border-line">
+        {navigation.map((item) => (
+          <li><a href={item.href} class="serif flex items-center justify-between py-4 text-2xl" aria-current={isCurrent(item.href) ? "page" : undefined}>
+            {item.label}<Icon name="arrow-right" class="size-5 text-muted" />
+          </a></li>
+        ))}
+      </ul>
+      <a href={siteConfig.chapterUrl} class="btn btn-primary mt-6 w-full" rel="noopener noreferrer" data-menu-close>Join the chapter</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; transition: background-color 200ms ease, box-shadow 200ms ease; }
+  .site-header[data-scrolled], .site-header[data-open] { background: color-mix(in oklab, var(--canvas) 88%, transparent); backdrop-filter: blur(18px); box-shadow: 0 1px 0 var(--line); }
+  .gdg-lockup { display: inline-flex; align-items: center; gap: .9rem; min-width: 0; }
+  .gdg-logo { height: 1.75rem; width: auto; max-width: 62vw; flex: none; }
+  @media (min-width: 48rem) { .gdg-logo { height: 2.1rem; } }
+  .gdg-lockup-subtitle { padding-left: .9rem; border-left: 1px solid var(--line-strong, var(--line)); }
+  .gdg-lockup-copy { display: grid; line-height: 1.12; }
+  .gdg-lockup-title { font-size: 1rem; font-weight: 700; letter-spacing: -.035em; color: var(--ink); }
+  .gdg-lockup-title span { font-weight: 450; color: var(--muted); }
+  .gdg-lockup-subtitle { margin-top: .22rem; font-family: var(--font-mono); font-size: .58rem; font-weight: 650; letter-spacing: .17em; color: var(--muted); }
+  .nav-link { display:inline-flex; align-items:center; min-height:2.5rem; border-radius:999px; padding:0 .85rem; font-size:.9rem; color:var(--muted); transition:color 200ms ease,background-color 200ms ease; }
+  .nav-link:hover { color:var(--ink); background:color-mix(in oklab,var(--ink) 6%,transparent); }
+  .nav-link[aria-current="page"] { color:var(--ink); background:color-mix(in oklab,var(--ink) 8%,transparent); font-weight:600; }
+  .mobile-menu { position:absolute; inset-inline:0; top:100%; height:calc(100svh - var(--header-h)); overflow-y:auto; background:var(--canvas); }
+  .site-header[data-open] :global(.menu-icon-open) { display:none; }
+  .site-header[data-open] :global(.menu-icon-close) { display:inline-grid; }
+  .mobile-menu [aria-current="page"] { color:var(--accent); }
+  @media(max-width:420px) { .gdg-mark { width:2.25rem; } .gdg-lockup { gap:.5rem; } .gdg-lockup-title { font-size:.9rem; } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const sync = () => { if (header) header.toggleAttribute("data-scrolled", window.scrollY > 8); };
+  sync(); window.addEventListener("scroll", sync, { passive: true });
+  if (header && toggle && menu) {
+    const setOpen = (open: boolean, restoreFocus = false) => {
+      menu.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); header.toggleAttribute("data-open", open);
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      if (!open && restoreFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => setOpen(menu.hidden === true));
+    menu.querySelectorAll("[data-menu-close]").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !menu.hidden) setOpen(false, true); });
+    window.matchMedia("(min-width: 48rem)").addEventListener("change", (event) => { if (event.matches) setOpen(false); });
+  }
+</script>

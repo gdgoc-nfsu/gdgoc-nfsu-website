@@ -1,0 +1,10 @@
+{
+  "title": "Projects",
+  "subtitle": "Things our members have built",
+  "items": [
+    { "id": "campus-connect", "title": "Campus Connect", "color": "blue", "description": "A Flutter app that brings timetables, notices and club events into one place for every student.", "tags": ["Flutter", "Firebase"], "repoUrl": "https://github.com/", "liveUrl": "https://example.com/" },
+    { "id": "eco-track", "title": "EcoTrack", "color": "green", "description": "Solution Challenge entry that helps hostels track and reduce food waste using simple ML forecasts.", "tags": ["TensorFlow", "Android", "SDG 12"], "repoUrl": "https://github.com/" },
+    { "id": "study-buddy", "title": "Study Buddy AI", "color": "red", "description": "A Gemini-powered assistant that turns lecture notes into flashcards and practice quizzes.", "tags": ["Gemini API", "Next.js"], "repoUrl": "https://github.com/", "liveUrl": "https://example.com/" },
+    { "id": "lost-and-found", "title": "Lost & Found", "color": "yellow", "description": "A campus lost-and-found board with image matching and instant notifications.", "tags": ["Cloud Run", "Vision AI"], "repoUrl": "https://github.com/" }
+  ]
+}

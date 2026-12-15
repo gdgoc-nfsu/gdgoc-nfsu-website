@@ -1,0 +1,11 @@
+{
+  "title": "What we do",
+  "subtitle": "About us",
+  "intro": "We're a community of students who love building with technology. Whether you're writing your first line of code or shipping production apps, there's a place for you here. We run hands-on sessions on Google technologies and beyond, and we build projects that solve real problems on campus and in our city.",
+  "pillars": [
+    { "title": "Learn", "icon": "learn", "color": "blue", "description": "Workshops, study jams and talks on Android, Web, Cloud, AI/ML, Flutter and Firebase, led by peers and industry experts." },
+    { "title": "Build", "icon": "build", "color": "red", "description": "Hackathons and project squads where you turn ideas into working products and grow your portfolio." },
+    { "title": "Connect", "icon": "connect", "color": "yellow", "description": "Meet developers, designers and mentors across campus and the wider GDG network." },
+    { "title": "Grow", "icon": "grow", "color": "green", "description": "Lead sessions, compete in the Solution Challenge, and build skills that carry into internships and careers." }
+  ]
+}

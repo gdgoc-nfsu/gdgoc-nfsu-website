@@ -1,0 +1,94 @@
+# Decap CMS config for the GDG CTF write-ups section.
+# The editor lives at <main-site>/ctf-writeups/admin/. Every save becomes a commit/PR in GitHub.
+# Paths below are relative to the repository root (the merged GDG site repo).
+
+backend:
+  name: github
+  repo: 0xSRS/gdg-main   # the repo that holds this project (editors need WRITE access)
+  branch: main
+  base_url: http://YOUR-VM-IP
+  auth_endpoint: oauth/auth
+
+# Lets you run `npx decap-server` locally and edit without GitHub login.
+local_backend: true
+
+# Draft -> In review -> Ready. "Ready" publishes (merges the PR to main).
+# Gives the CTF team an approval step before a solution goes public.
+publish_mode: editorial_workflow
+
+site_url: http://YOUR-VM-IP/ctf-writeups
+display_url: http://YOUR-VM-IP/ctf-writeups
+
+# Decap requires a site-wide media folder. Write-up images still go next to
+# each post, because the collection below overrides it with "".
+media_folder: ctf-writeups/public/uploads
+public_folder: /ctf-writeups/uploads
+
+collections:
+  - name: writeups
+    label: CTF Write-ups
+    label_singular: Write-up
+    folder: ctf-writeups/src/content/blog
+    extension: md     # .md, not .mdx: a flag{...} or "<" in .mdx breaks the build
+    format: frontmatter
+    path: "{{slug}}/index"      # <folder>/<slug>/index.md
+    media_folder: ""            # images sit next to the post (cover.png)
+    public_folder: ""
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}} · {{difficulty}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short summary, name: excerpt, widget: text, hint: "One or two sentences shown on cards." }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      # Author: add people to src/config/authors.ts first (the build rejects unknown slugs),
+      # then uncomment this field and list the same slugs here.
+      # - label: Author
+      #   name: author
+      #   widget: select
+      #   required: false
+      #   options:
+      #     - { label: Jane Doe, value: jane-doe }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Web Exploitation, value: web-exploitation }
+          - { label: Digital Forensics, value: digital-forensics }
+          - { label: Cryptography, value: cryptography }
+          - { label: Reverse Engineering, value: reverse-engineering }
+          - { label: Network Security, value: network-security }
+          - { label: Miscellaneous, value: miscellaneous }
+      - label: Tags
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: CTF, value: ctf }
+          - { label: Beginner, value: beginner }
+          - { label: Linux, value: linux }
+          - { label: Wireshark, value: wireshark }
+          - { label: Steganography, value: steganography }
+          - { label: OSINT, value: osint }
+          - { label: Reverse Engineering, value: reverse-engineering }
+          - { label: Pwn, value: pwn }
+          - { label: Forensics, value: forensics }
+          - { label: Malware Analysis, value: malware-analysis }
+          - { label: Tools, value: tools }
+      - { label: Event, name: event, widget: string, required: false, hint: "e.g. GDG CTF 2026" }
+      - { label: Challenge name, name: challenge, widget: string, required: false }
+      - { label: Difficulty, name: difficulty, widget: select, options: [Easy, Medium, Hard], required: false }
+      - { label: Points, name: points, widget: number, value_type: int, min: 0, required: false }
+      - { label: Platform, name: platform, widget: string, required: false }
+      - { label: Tools used, name: tools, widget: list, required: false, default: [] }
+      - { label: Flag, name: flag, widget: string, required: false, hint: "Shown on the page. Only publish after the CTF ends." }
+      - { label: Cover image, name: thumbnail, widget: image }
+      - { label: Cover image description, name: thumbnailAlt, widget: string }
+      - { label: Featured on homepage, name: featured, widget: boolean, default: false }
+      - { label: Draft (hidden from site), name: draft, widget: boolean, default: true }
+      - { label: Write-up, name: body, widget: markdown }

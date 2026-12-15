@@ -1,0 +1,52 @@
+{
+  "chapterName": "Google Developer Groups on Campus",
+  "shortName": "GDG on Campus",
+  "university": "",
+  "city": "",
+  "tagline": "",
+  "description": "Google Developer Groups on Campus chapter website.",
+  "communityUrl": "https://gdg.community.dev/",
+  "email": "",
+  "nav": [
+    { "label": "About", "href": "#about" },
+    { "label": "Events", "href": "#events" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Team", "href": "#team" },
+    { "label": "FAQ", "href": "#faq" },
+    { "label": "CTF Writeups", "href": "/ctf-writeups/" }
+  ],
+  "hero": {
+    "eyebrow": "Google Developer Groups on Campus",
+    "title": "Learn. Build.",
+    "highlight": "Connect.",
+    "subtitle": "",
+    "primaryCta": { "label": "Join the chapter", "href": "https://gdg.community.dev/" },
+    "secondaryCta": { "label": "Explore events", "href": "#events" },
+    "stats": []
+  },
+  "socials": [],
+  "footer": {
+    "blurb": "",
+    "columns": [
+      {
+        "title": "Explore",
+        "links": [
+          { "label": "About", "href": "#about" },
+          { "label": "Events", "href": "#events" },
+          { "label": "Projects", "href": "#projects" },
+          { "label": "Team", "href": "#team" },
+          { "label": "FAQ", "href": "#faq" },
+          { "label": "CTF Writeups", "href": "/ctf-writeups/" }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          { "label": "Google for Developers", "href": "https://developers.google.com/" },
+          { "label": "GDG Community", "href": "https://gdg.community.dev/" }
+        ]
+      }
+    ],
+    "disclaimer": ""
+  }
+}

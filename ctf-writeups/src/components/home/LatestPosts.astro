@@ -1,0 +1,35 @@
+---
+import { u } from "@/lib/url";
+import PostCard from "@/components/blog/PostCard.astro";
+import Icon from "@/components/ui/Icon.astro";
+import { homeConfig } from "@/config/home";
+import type { Post } from "@/lib/posts";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const { title, count } = homeConfig.latest;
+---
+
+<section class="shell mt-20 sm:mt-28" aria-labelledby="latest-title">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <h2 id="latest-title" class="serif text-section font-medium">
+      {title}
+    </h2>
+    <a href={u("/blog/")} class="group inline-flex items-center gap-1.5 text-sm font-medium">
+      View all write-ups
+      <Icon
+        name="arrow-right"
+        class="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+      />
+    </a>
+  </div>
+
+  <div class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+    {posts.slice(0, count).map((post) => (
+      <PostCard post={post} />
+    ))}
+  </div>
+</section>

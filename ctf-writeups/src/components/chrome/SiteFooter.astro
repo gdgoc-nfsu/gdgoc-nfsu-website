@@ -1,0 +1,75 @@
+---
+import { u } from "@/lib/url";
+import { footerLinks, siteConfig } from "@/config/site";
+import { categories } from "@/config/taxonomy";
+import { categoryUrl, getPosts } from "@/lib/posts";
+
+const year = new Date().getFullYear();
+const posts = await getPosts();
+const sections = categories.filter((category) =>
+  posts.some((post) => post.category === category.slug),
+);
+---
+
+<footer class="mt-24 border-t border-line sm:mt-32">
+  <div class="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="max-w-sm">
+      <a href={u("/")} class="serif rounded-lg text-[1.5rem] font-medium tracking-[-0.01em]">
+        {siteConfig.name}
+      </a>
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-muted">{siteConfig.description}</p>
+      
+    </div>
+
+    <nav aria-labelledby="footer-sections">
+      <h2 id="footer-sections" class="text-sm font-medium">
+        Categories
+      </h2>
+      <ul class="mt-4 space-y-2.5">
+        {sections.map((category) => (
+          <li>
+            <a href={categoryUrl(category.slug)} class="footer-link">
+              {category.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-explore">
+      <h2 id="footer-explore" class="text-sm font-medium">
+        Explore
+      </h2>
+      <ul class="mt-4 space-y-2.5">
+        {footerLinks.map((link) => (
+          <li>
+            <a href={link.href} class="footer-link">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="shell">
+    <div class="flex flex-col gap-2 border-t border-line py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        &copy; {year} {siteConfig.name}. A knowledge-sharing initiative by GDG on Campus.
+      </p>
+      <p>Learn. Build. Connect.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    transition: color 200ms ease;
+  }
+
+  .footer-link:hover {
+    color: var(--ink);
+  }
+</style>

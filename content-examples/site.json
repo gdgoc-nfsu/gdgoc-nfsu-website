@@ -1,0 +1,62 @@
+{
+  "chapterName": "Google Developer Groups on Campus",
+  "shortName": "GDGoC Your College",
+  "university": "Your College of Engineering",
+  "city": "Your City",
+  "tagline": "Learn. Build. Connect.",
+  "description": "A student-led community for developers at Your College of Engineering, supported by Google for Developers.",
+  "communityUrl": "https://gdg.community.dev/",
+  "email": "gdgoc@yourcollege.edu",
+  "nav": [
+    { "label": "About", "href": "#about" },
+    { "label": "Events", "href": "#events" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Team", "href": "#team" },
+    { "label": "FAQ", "href": "#faq" }
+  ],
+  "hero": {
+    "eyebrow": "Google Developer Groups on Campus",
+    "title": "Where student developers",
+    "highlight": "learn, build and grow together",
+    "subtitle": "Workshops, study jams, hackathons and real projects, built by students for students at Your College of Engineering.",
+    "primaryCta": { "label": "Join the chapter", "href": "https://gdg.community.dev/" },
+    "secondaryCta": { "label": "See upcoming events", "href": "#events" },
+    "stats": [
+      { "label": "Members", "value": "500+" },
+      { "label": "Events hosted", "value": "30+" },
+      { "label": "Projects shipped", "value": "12" },
+      { "label": "Core team", "value": "25" }
+    ]
+  },
+  "socials": [
+    { "platform": "gdg", "url": "https://gdg.community.dev/", "label": "GDG Community" },
+    { "platform": "instagram", "url": "https://instagram.com/", "label": "Instagram" },
+    { "platform": "linkedin", "url": "https://linkedin.com/", "label": "LinkedIn" },
+    { "platform": "x", "url": "https://x.com/", "label": "X" },
+    { "platform": "github", "url": "https://github.com/", "label": "GitHub" },
+    { "platform": "discord", "url": "https://discord.com/", "label": "Discord" }
+  ],
+  "footer": {
+    "blurb": "Google Developer Groups on Campus are university-based community groups for students interested in Google developer technologies.",
+    "columns": [
+      {
+        "title": "Explore",
+        "links": [
+          { "label": "About", "href": "#about" },
+          { "label": "Events", "href": "#events" },
+          { "label": "Projects", "href": "#projects" },
+          { "label": "Team", "href": "#team" }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          { "label": "Google for Developers", "href": "https://developers.google.com/" },
+          { "label": "GDG on Campus program", "href": "https://developers.google.com/community/gdg" },
+          { "label": "Code of Conduct", "href": "https://developers.google.com/community/gdg/code-of-conduct" }
+        ]
+      }
+    ],
+    "disclaimer": "This chapter is an independent group; its activities and the opinions expressed here are not necessarily endorsed by Google."
+  }
+}

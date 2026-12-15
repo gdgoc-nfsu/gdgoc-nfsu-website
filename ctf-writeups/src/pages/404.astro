@@ -1,0 +1,29 @@
+---
+import { u } from "@/lib/url";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for could not be found."
+  noindex
+  subscribe={false}
+>
+  <section>
+    <div class="shell flex min-h-[70svh] flex-col items-center justify-center py-24 text-center">
+      <p class="font-mono text-sm text-muted">404</p>
+      <h1 class="serif mt-4 text-headline font-medium">Flag not found.</h1>
+      <p class="mt-5 max-w-lg text-lead text-body">
+        We couldn't find that page. It may have moved, or the link may be wrong.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={u("/")} class="btn btn-primary">
+          Back to home
+        </a>
+        <a href={u("/blog/")} class="btn btn-quiet">
+          Browse write-ups
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

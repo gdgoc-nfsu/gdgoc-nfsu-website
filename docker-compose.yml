@@ -1,0 +1,25 @@
+services:
+  # Production-like: static build served by nginx  ->  http://localhost:8080
+  web:
+    build:
+      context: .
+      target: runner
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  # Live-reload dev (Next on :3000, CTF site proxied at /ctf-writeups/)
+  #   docker compose --profile dev up dev
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    environment:
+      - WATCHPACK_POLLING=true   # reliable file watching on Windows/macOS bind mounts
+    volumes:
+      - .:/app
+      - /app/node_modules                # keep the image's installed deps
+      - /app/ctf-writeups/node_modules

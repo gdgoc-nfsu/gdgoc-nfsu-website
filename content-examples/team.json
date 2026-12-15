@@ -1,0 +1,31 @@
+{
+  "title": "Meet the team",
+  "subtitle": "The people who make it happen",
+  "groups": [
+    {
+      "name": "Organizer",
+      "members": [
+        { "id": "organizer", "name": "Aarav Sharma", "role": "GDGoC Organizer", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }, { "platform": "github", "url": "https://github.com/" }] }
+      ]
+    },
+    {
+      "name": "Core Team",
+      "members": [
+        { "id": "tech-lead", "name": "Priya Nair", "role": "Technical Lead", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }, { "platform": "github", "url": "https://github.com/" }] },
+        { "id": "web-lead", "name": "Rohan Mehta", "role": "Web Lead", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }, { "platform": "github", "url": "https://github.com/" }] },
+        { "id": "ai-lead", "name": "Sara Khan", "role": "AI/ML Lead", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }] },
+        { "id": "android-lead", "name": "Kabir Singh", "role": "Android Lead", "socials": [{ "platform": "github", "url": "https://github.com/" }] },
+        { "id": "cloud-lead", "name": "Ananya Iyer", "role": "Cloud Lead", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }] },
+        { "id": "design-lead", "name": "Dev Patel", "role": "Design Lead", "socials": [{ "platform": "instagram", "url": "https://instagram.com/" }] },
+        { "id": "events-lead", "name": "Meera Joshi", "role": "Events Lead", "socials": [{ "platform": "linkedin", "url": "https://linkedin.com/" }] },
+        { "id": "outreach-lead", "name": "Arjun Reddy", "role": "Outreach Lead", "socials": [{ "platform": "x", "url": "https://x.com/" }] }
+      ]
+    },
+    {
+      "name": "Faculty Advisor",
+      "members": [
+        { "id": "faculty-advisor", "name": "Dr. Neha Verma", "role": "Faculty Advisor, CSE" }
+      ]
+    }
+  ]
+}

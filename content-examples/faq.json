@@ -1,0 +1,12 @@
+{
+  "title": "Frequently asked questions",
+  "subtitle": "FAQ",
+  "items": [
+    { "question": "What is GDG on Campus?", "answer": "Google Developer Groups on Campus (GDGoC) are university-based communities for students interested in Google developer technologies. Students from any branch or year are welcome." },
+    { "question": "Do I need to know how to code to join?", "answer": "No. We run beginner-friendly sessions and pair new members with mentors. Curiosity is the only requirement." },
+    { "question": "Is it free?", "answer": "Yes. All our events and study jams are free for students." },
+    { "question": "How do I join?", "answer": "Click \"Join the chapter\" to become a member on the GDG community platform. You'll get notified about every new event." },
+    { "question": "How can I join the core team?", "answer": "We open core team applications at the start of each academic year. Follow our socials so you don't miss the announcement." },
+    { "question": "Can my company or club collaborate with you?", "answer": "We'd love that. Email us with what you have in mind and we'll get back to you." }
+  ]
+}

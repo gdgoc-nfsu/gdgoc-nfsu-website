@@ -1,0 +1,12 @@
+node_modules
+ctf-writeups/node_modules
+.next
+out
+ctf-writeups/dist
+ctf-writeups/.astro
+.git
+.env*
+Dockerfile
+docker-compose.yml
+.dockerignore
+.DS_Store

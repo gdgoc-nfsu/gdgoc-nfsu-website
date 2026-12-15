@@ -1,0 +1,73 @@
+{
+  "title": "Events",
+  "subtitle": "Upcoming and past sessions from our chapter",
+  "items": [
+    {
+      "id": "gemini-build-day-2027",
+      "title": "Build with Gemini: Hands-on Day",
+      "date": "2027-01-23T10:00:00+05:30",
+      "endDate": "2027-01-23T16:00:00+05:30",
+      "type": "Workshop",
+      "mode": "In person",
+      "venue": "Seminar Hall A",
+      "description": "Build your first AI-powered app with the Gemini API, from prompt design to a deployed web app.",
+      "registrationUrl": "https://gdg.community.dev/",
+      "tags": ["AI", "Gemini", "Web"]
+    },
+    {
+      "id": "solution-challenge-kickoff-2027",
+      "title": "Solution Challenge 2027 Kickoff",
+      "date": "2027-02-06T17:00:00+05:30",
+      "type": "Info Session",
+      "mode": "Hybrid",
+      "venue": "Main Auditorium + YouTube Live",
+      "description": "Form teams, pick a UN Sustainable Development Goal and learn how to build a winning submission.",
+      "registrationUrl": "https://gdg.community.dev/",
+      "tags": ["Solution Challenge", "Teams"]
+    },
+    {
+      "id": "flutter-study-jam-2027",
+      "title": "Flutter Study Jam",
+      "date": "2027-02-20T14:00:00+05:30",
+      "type": "Study Jam",
+      "mode": "Online",
+      "venue": "Google Meet",
+      "description": "A four-week guided path to building cross-platform apps with Flutter and Firebase.",
+      "registrationUrl": "https://gdg.community.dev/",
+      "tags": ["Flutter", "Firebase", "Mobile"]
+    },
+    {
+      "id": "devfest-campus-2026",
+      "title": "DevFest on Campus 2026",
+      "date": "2026-11-15T09:30:00+05:30",
+      "type": "Conference",
+      "mode": "In person",
+      "venue": "Main Auditorium",
+      "description": "A full day of talks, demos and networking with speakers from Google Developer Experts and industry.",
+      "recapUrl": "https://gdg.community.dev/",
+      "tags": ["DevFest", "Talks"]
+    },
+    {
+      "id": "cloud-study-jam-2026",
+      "title": "Google Cloud Study Jam",
+      "date": "2026-10-04T15:00:00+05:30",
+      "type": "Study Jam",
+      "mode": "Online",
+      "venue": "Google Meet",
+      "description": "120+ students completed hands-on Google Cloud labs and earned skill badges.",
+      "recapUrl": "https://gdg.community.dev/",
+      "tags": ["Cloud"]
+    },
+    {
+      "id": "info-session-2026",
+      "title": "GDGoC Info Session 2026",
+      "date": "2026-09-01T16:00:00+05:30",
+      "type": "Info Session",
+      "mode": "In person",
+      "venue": "Lecture Hall 3",
+      "description": "Our kickoff for the year: meet the team, see the roadmap and find out how to get involved.",
+      "recapUrl": "https://gdg.community.dev/",
+      "tags": ["Community"]
+    }
+  ]
+}

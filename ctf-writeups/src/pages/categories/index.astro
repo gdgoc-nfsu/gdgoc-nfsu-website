@@ -1,0 +1,24 @@
+---
+import { u } from "@/lib/url";
+import SectionIndex from "@/components/home/SectionIndex.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { countBy, getPosts } from "@/lib/posts";
+import { withBreadcrumbs } from "@/lib/schema";
+
+const posts = await getPosts();
+const crumbs = [{ label: "Home", href: u("/") }, { label: "Categories" }];
+---
+
+<BaseLayout
+  title="Categories"
+  description="CTF write-ups by category: web exploitation, digital forensics, cryptography, reverse engineering, and network security."
+  structuredData={withBreadcrumbs({ "@type": "CollectionPage", name: "Categories" }, crumbs)}
+>
+  <PageHeader
+    title="Categories"
+    lead="Pick a category to see the challenges and solutions behind it."
+    crumbs={crumbs}
+  />
+  <SectionIndex counts={countBy(posts, "category")} />
+</BaseLayout>
