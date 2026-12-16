@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /ctf-writeups/admin/
 
-Sitemap: http://YOUR-VM-IP/ctf-writeups/sitemap-index.xml
+Sitemap: http://34.75.237.100/ctf-writeups/sitemap-index.xml

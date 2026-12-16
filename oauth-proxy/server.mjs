@@ -21,6 +21,7 @@ const SITE_ORIGINS = need("SITE_ORIGINS").split(",").map((s) => s.trim().replace
 const PUBLIC_URL = need("PUBLIC_URL").replace(/\/$/, ""); // e.g. https://gdg.example.edu/oauth
 const SCOPE = env("GITHUB_SCOPE", "repo");              // use "public_repo" for a public repo
 const PORT = Number(env("PORT", "8787"));
+const HOST = env("HOST", "127.0.0.1");                 // 0.0.0.0 inside Docker
 const GH = env("GITHUB_URL", "https://github.com");
 const GH_API = env("GITHUB_API_URL", "https://api.github.com");
 
@@ -102,4 +103,4 @@ createServer(async (req, res) => {
     console.error(err);
     send(res, page("<h2>Something went wrong</h2><p>Check the server log.</p>", 500));
   }
-}).listen(PORT, "127.0.0.1", () => console.log(`OAuth helper on 127.0.0.1:${PORT} for ${REPO}`));
+}).listen(PORT, HOST, () => console.log(`OAuth helper on ${HOST}:${PORT} for ${REPO}`));

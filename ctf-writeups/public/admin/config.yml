@@ -4,20 +4,20 @@
 
 backend:
   name: github
-  repo: 0xSRS/gdg-main   # the repo that holds this project (editors need WRITE access)
+  repo: gdgoc-nfsu/gdgoc-nfsu-website
   branch: main
-  base_url: http://YOUR-VM-IP
+  base_url: http://34.75.237.100
   auth_endpoint: oauth/auth
 
 # Lets you run `npx decap-server` locally and edit without GitHub login.
-local_backend: true
+# local_backend: true
 
 # Draft -> In review -> Ready. "Ready" publishes (merges the PR to main).
 # Gives the CTF team an approval step before a solution goes public.
 publish_mode: editorial_workflow
 
-site_url: http://YOUR-VM-IP/ctf-writeups
-display_url: http://YOUR-VM-IP/ctf-writeups
+site_url: http://34.75.237.100/ctf-writeups
+display_url: http://34.75.237.100/ctf-writeups
 
 # Decap requires a site-wide media folder. Write-up images still go next to
 # each post, because the collection below overrides it with "".

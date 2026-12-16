@@ -1,11 +1,31 @@
 services:
-  # Production-like: static build served by nginx  ->  http://localhost:8080
+  # Static build served by nginx, bound to the VM's localhost:4005.
+  # The VM owner's reverse proxy forwards the public address to it.
   web:
     build:
       context: .
       target: runner
+      args:
+        SITE_URL: ${SITE_URL:-http://localhost:4005}
     ports:
-      - "8080:80"
+      - "127.0.0.1:4005:80"
+    depends_on:
+      - oauth
+    restart: unless-stopped
+
+  # GitHub OAuth helper for the CTF write-ups editor (/ctf-writeups/admin/).
+  # Not published to the host; nginx reaches it as http://oauth:8787.
+  oauth:
+    build:
+      context: .
+      target: oauth
+    environment:
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?set GITHUB_CLIENT_ID in .env}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?set GITHUB_CLIENT_SECRET in .env}
+      GITHUB_REPO: ${GITHUB_REPO:-0xSRS/gdg-main}
+      GITHUB_SCOPE: ${GITHUB_SCOPE:-repo}
+      SITE_ORIGINS: ${SITE_URL:-http://localhost:4005}
+      PUBLIC_URL: ${SITE_URL:-http://localhost:4005}/oauth
     restart: unless-stopped
 
   # Live-reload dev (Next on :3000, CTF site proxied at /ctf-writeups/)

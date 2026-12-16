@@ -1,6 +1,6 @@
 # Contributor editor (Decap CMS)
 
-Contributors write write-ups at `http://YOUR-VM-IP/ctf-writeups/admin/`, signed in with GitHub. Saving opens a pull request; "Ready" merges it, and the site is rebuilt.
+Contributors write write-ups at `http://34.75.237.100/ctf-writeups/admin/`, signed in with GitHub. Saving opens a pull request; "Ready" merges it, and the site is rebuilt.
 
 ## Settings that must match your setup
 - `public/admin/config.yml`: `repo` and `branch` (the GitHub repo that holds this project), `base_url` (the VM address, no path), `site_url` and `display_url`.

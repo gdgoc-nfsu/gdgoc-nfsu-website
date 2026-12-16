@@ -11,7 +11,7 @@ Who can do what is decided on GitHub, not in this project:
 To add an editor: GitHub repo > Settings > Collaborators > Add people. To remove: same page. No code change.
 
 ## One-time setup
-1. **GitHub OAuth App** (Settings > Developer settings > OAuth Apps > New): Homepage `http://YOUR-VM-IP`, Callback `http://YOUR-VM-IP/oauth/callback`. Copy the client ID, generate a secret.
+1. **GitHub OAuth App** (Settings > Developer settings > OAuth Apps > New): Homepage `http://34.75.237.100`, Callback `http://34.75.237.100/oauth/callback`. Copy the client ID, generate a secret.
 2. **Protect `main`** so editors cannot publish alone: repo Settings > Branches (or Rulesets) > rule for `main` > *Require a pull request before merging* + *Require approvals: 1* (and leave "allow bypass" off for editors). The admin then approves/merges; "Ready" in the editor only works for them.
 3. **On the VM**:
    ```bash
@@ -28,7 +28,7 @@ To add an editor: GitHub repo > Settings > Collaborators > Add people. To remove
        proxy_set_header X-Forwarded-Proto $scheme;
    }
    ```
-5. **Edit `ctf-writeups/public/admin/config.yml`**: set `repo`, `base_url` (`http://YOUR-VM-IP/oauth`), `site_url`, `display_url`, rebuild the site.
+5. **Edit `ctf-writeups/public/admin/config.yml`**: set `repo`, `base_url` (`http://34.75.237.100/oauth`), `site_url`, `display_url`, rebuild the site.
 
 Use HTTPS in production (certbot works well with nginx); the helper marks its cookie Secure when `PUBLIC_URL` is https.
 

@@ -22,10 +22,23 @@ CMD ["npm", "run", "dev"]
 FROM deps AS build
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# Public address of the site (baked into the CTF site + Decap config). Change it for the real domain.
+ARG SITE_URL=http://localhost:4005
+RUN grep -rl "http://YOUR-VM-IP" public ctf-writeups/src/config ctf-writeups/public/admin \
+      | xargs -r sed -i "s|http://YOUR-VM-IP|${SITE_URL%/}|g"
 # Needs internet: next/font downloads Google Sans at build time
 RUN npm run build
 
-# ---------- Runtime: plain nginx serving the static files ----------
+# ---------- GitHub login helper for the Decap editor (Node, no dependencies) ----------
+FROM node:22-alpine AS oauth
+WORKDIR /app
+COPY oauth-proxy/server.mjs ./
+ENV HOST=0.0.0.0 PORT=8787
+USER node
+EXPOSE 8787
+CMD ["node", "server.mjs"]
+
+# ---------- Runtime: nginx serving the static files (+ /oauth/ -> helper) ----------
 FROM nginx:1.27-alpine AS runner
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/out /usr/share/nginx/html
