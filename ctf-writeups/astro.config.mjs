@@ -11,6 +11,9 @@ export default defineConfig({
   site: siteConfig.siteUrl,
   base: basePath,
   trailingSlash: "always",
+  image: {
+    dangerouslyProcessSVG: true,
+  },
   integrations: [
     mdx(),
     sitemap({
@@ -28,3 +31,4 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 });
+
