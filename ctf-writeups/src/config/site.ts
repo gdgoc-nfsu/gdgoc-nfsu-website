@@ -15,7 +15,7 @@ export const siteConfig = {
   title: "GDG on Campus CTF Write-ups | Learn. Build. Secure.",
   description:
   "Explore cybersecurity CTF challenges, technical write-ups, walkthroughs, and solutions from the GDG community.",
-  siteUrl: "http://34.75.237.100",
+  siteUrl: "http://YOUR-VM-IP",
   language: "en",
   locale: "en_US",
   dateLocale: "en-US",

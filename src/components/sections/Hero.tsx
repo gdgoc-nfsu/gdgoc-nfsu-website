@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/Button";
 
 const statColors = ["text-google-blue", "text-google-red", "text-google-yellow", "text-google-green"];
 
-/** Technologies GDG chapters work with; shown as a scrolling ribbon. */
-const topics = ["Android", "Web", "Cloud", "AI / ML", "Gemini", "Flutter", "Firebase", "Kotlin", "TensorFlow", "Go", "Chrome", "Open Source"];
 
 export async function Hero() {
   const { hero, university } = await getSite();
@@ -29,11 +27,7 @@ export async function Hero() {
           </div>
         </div>
 
-        <p style={{ "--d": "150ms" } as React.CSSProperties} className="hero-in mb-6 inline-flex items-center gap-2 rounded-full bg-overlay/5 px-4 py-1.5 text-sm text-ink-soft ring-1 ring-overlay/10 backdrop-blur">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-google-green opacity-70" />
-            <span className="relative inline-flex size-2 rounded-full bg-google-green" />
-          </span>
+        <p style={{ "--d": "150ms" } as React.CSSProperties} className="hero-in mb-6 inline-flex items-center rounded-full bg-overlay/5 px-4 py-1.5 text-sm text-ink-soft ring-1 ring-overlay/10 backdrop-blur">
           {hero.eyebrow}
           {university && <> · {university}</>}
         </p>
@@ -69,18 +63,6 @@ export async function Hero() {
           </dl>
         )}
       </Container>
-
-      {/* Topic ribbon */}
-      <div className="relative border-t border-line bg-bg/60 py-5 backdrop-blur [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 pr-10 motion-reduce:animate-none">
-          {[...topics, ...topics].map((t, i) => (
-            <span key={i} aria-hidden={i >= topics.length} className="flex items-center gap-10 whitespace-nowrap text-lg text-ink-soft">
-              {t}
-              <span className={`size-1.5 rounded-full ${["bg-google-blue", "bg-google-red", "bg-google-yellow", "bg-google-green"][i % 4]}`} />
-            </span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
