@@ -22,7 +22,7 @@ services:
     environment:
       GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?set GITHUB_CLIENT_ID in .env}
       GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?set GITHUB_CLIENT_SECRET in .env}
-      GITHUB_REPO: ${GITHUB_REPO:-0xSRS/gdg-main}
+      GITHUB_REPO: ${GITHUB_REPO:-gdgoc-nfsu/gdgoc-nfsu-website}
       GITHUB_SCOPE: ${GITHUB_SCOPE:-repo}
       SITE_ORIGINS: ${SITE_URL:-http://localhost:4005}
       PUBLIC_URL: ${SITE_URL:-http://localhost:4005}/oauth
