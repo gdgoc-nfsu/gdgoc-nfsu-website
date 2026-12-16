@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="70" viewBox="0 0 480 70">
+<rect width="480" height="70" fill="#000000"/>
+<g stroke-linecap="round" stroke-width="22" fill="none">
+<path d="M12 36 L34 20" stroke="#EA4335"/><path d="M12 36 L34 52" stroke="#4285F4"/>
+<path d="M70 52 L92 36" stroke="#FBBC04"/><path d="M70 20 L92 36" stroke="#34A853"/>
+</g>
+<g fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="400">
+<text x="115" y="31" font-size="29" textLength="350" lengthAdjust="spacingAndGlyphs">Google Developer Group</text>
+<text x="117" y="58" font-size="20" textLength="351" lengthAdjust="spacingAndGlyphs">National Forensic Science University</text>
+</g></svg>
